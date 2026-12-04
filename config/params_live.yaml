@@ -1,21 +1,27 @@
-idmp_rleng: 1.8
-idmp_tree_hl_min: 0.05
-idmp_tree_hl_max: 3.2
-idmp_tree_hl_clust: 0.1
-idmp_tree_hl_init: 1.6
-idmp_map_scale: 1024
-idmp_filt_outl: True
+/**:
+  ros__parameters:
+    idmp_rleng: 1.8
+    idmp_tree_hl_min: 0.05
+    idmp_tree_hl_max: 3.2
+    idmp_tree_hl_clust: 0.1
+    idmp_tree_hl_init: 1.6
+    idmp_map_scale: 1024
+    idmp_filt_outl: True
 
-idmp_pub_pcl: True
-idmp_world_frame: "base_link"
-idmp_pcl_topic: "/points_filt"
-idmp_caminfo_topic: 
-  - ["/rgb/camera_info", "depth_camera_link"]
-  # - ["/zed2i/zed_node/depth/camera_info", "zed2i_left_camera_optical_frame"]
-  # - ["/camera_2/depth/camera_info", "camera_2_depth_optical_frame"]
-idmp_dynamic: True
-idmp_fusion: False
+    idmp_pub_pcl: True
+    idmp_world_frame: "base_link"
+    idmp_pcl_topic: "/points_filt"
+    # Topics and frames are index-paired: idmp_caminfo_topics[i] goes with idmp_camera_frames[i].
+    idmp_caminfo_topics: ["/rgb/camera_info"]
+    idmp_camera_frames: ["depth_camera_link"]
+    # Alternatives (keep the two arrays index-paired when enabling):
+    # idmp_caminfo_topics: ["/zed2i/zed_node/depth/camera_info"]
+    # idmp_camera_frames: ["zed2i_left_camera_optical_frame"]
+    # idmp_caminfo_topics: ["/camera_2/depth/camera_info"]
+    # idmp_camera_frames: ["camera_2_depth_optical_frame"]
+    idmp_dynamic: True
+    idmp_fusion: False
 
-idmp_dyn_tresh: 0.005
-idmp_fus_min: 0.0005
-idmp_fus_max: 0.005
+    idmp_dyn_tresh: 0.005
+    idmp_fus_min: 0.0005
+    idmp_fus_max: 0.005

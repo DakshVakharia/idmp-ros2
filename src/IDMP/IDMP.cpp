@@ -19,7 +19,7 @@
  *             Lan Wu <Lan.Wu-2@uts.edu.au>
  */
 
-#include <ros/ros.h>
+#include <rclcpp/logging.hpp>
 #include <IDMP/IDMP.h>
 #include <IDMP/params.h>
 #include <chrono>
@@ -96,12 +96,16 @@ namespace IDMP_ros
             auto params = setting;
             params.oneshot=true;
             tempGp.setParams(setting, camPoses.size());
-            tempGp.update(cld);
+            // Camera info is delivered by one-shot subscriptions and may not have arrived yet:
+            // skip the frame (without touching the map) instead of using an empty frustum.
             for(int i = 0; i<camPoses.size(); i++){
                 if(frustum[i].checkEmpty()){
-                    ROS_ERROR_STREAM("Process Frame called before first camera_info callback!");
+                    RCLCPP_ERROR_STREAM(rclcpp::get_logger("idmp_ros"), "Process Frame called before first camera_info callback!");
                     return tempCld;
                 }
+            }
+            tempGp.update(cld);
+            for(int i = 0; i<camPoses.size(); i++){
                 frustum[i].calcPlanes(camPoses[i].cast<double>());
             }
             // Eigen::Vector3d camNormal = (pose.cast<double>() * Eigen::Vector4d(0, 0, 1,0)).head<3>();
@@ -393,7 +397,7 @@ namespace IDMP_ros
         if (x == 0 || dim != 3 || leng < 1)
             return false;
         if(t == 0) {
-            ROS_ERROR_STREAM("GP IS NOT TRAINED!");
+            RCLCPP_ERROR_STREAM(rclcpp::get_logger("idmp_ros"), "GP IS NOT TRAINED!");
             return false;
         }
 	    std::vector<int> hit_cnt(1, 0);

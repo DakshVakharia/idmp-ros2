@@ -27,7 +27,7 @@
 #include "params.h"
 #include <pcl/point_types.h>
 #include <pcl/point_cloud.h>
-#include <geometry_msgs/Point.h>
+#include <geometry_msgs/msg/point.hpp>
 #include "../kdtree/dynamic_3d_tree.hpp"
 #include "../kdtree/static_3d_tree.hpp"
 #include "../kdtree/point_cloud.hpp"

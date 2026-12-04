@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
-<package>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
   <name>idmp_ros</name>
   <version>1.0.0</version>
-  <description>ROS Package with IDMP implementation</description>
+  <description>ROS 2 package with IDMP implementation</description>
   <author>Usama Ali</author>
 
   <maintainer email="usama.ali@thws.de">Usama</maintainer>
-
 
   <!-- One license tag required, multiple allowed, one license per tag -->
   <!-- Commonly used license strings: -->
@@ -15,46 +15,30 @@
 
   <url type="website">https://uts-ri.github.io/IDMP/</url>
 
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <buildtool_depend>catkin</buildtool_depend>
-  
-  <build_depend>roscpp</build_depend>
-  <build_depend>rospy</build_depend>
-  <build_depend>sensor_msgs</build_depend>
-  <build_depend>visualization_msgs</build_depend>
-  <build_depend>pcl_ros</build_depend>
-  <build_depend>std_srvs</build_depend>
-  <build_depend>tf</build_depend>
-  <build_depend>tf2</build_depend>
-  <build_depend>image_transport</build_depend>
-  <build_depend>image_geometry</build_depend>
-  <build_depend>message_filters</build_depend>
-  <build_depend>depth_image_proc</build_depend>
-  <build_depend>roslib</build_depend>
+  <depend>rclcpp</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>pcl_conversions</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_eigen</depend>
+  <depend>image_geometry</depend>
 
+  <depend>pcl</depend>
+  <depend>eigen</depend>
+  <depend>opencv</depend>
+  <depend>boost</depend>
 
-  <run_depend>roscpp</run_depend>
-  <run_depend>rospy</run_depend>
-  <run_depend>sensor_msgs</run_depend>
-  <run_depend>visualization_msgs</run_depend>
-  <run_depend>std_srvs</run_depend>
-  <run_depend>tf</run_depend>
-  <run_depend>tf2</run_depend>
-  <run_depend>pcl_ros</run_depend>
-  <run_depend>image_transport</run_depend>
-  <run_depend>depth_image_proc</run_depend>
-  <run_depend>image_geometry</run_depend>
-  <run_depend>message_filters</run_depend>
-  <run_depend>eigen_conversions</run_depend>
-  <run_depend>roslib</run_depend>
+  <build_depend>rosidl_default_generators</build_depend>
 
+  <exec_depend>rosidl_default_runtime</exec_depend>
 
-  <!-- Use test_depend for packages you need only for testing: -->
-  <!--   <test_depend>gtest</test_depend> -->
+  <member_of_group>rosidl_interface_packages</member_of_group>
 
-  <!-- The export tag contains other, unspecified, tags -->
   <export>
-  <!-- Other tools can request additional information be placed here -->
+    <build_type>ament_cmake</build_type>
   </export>
-
 </package>

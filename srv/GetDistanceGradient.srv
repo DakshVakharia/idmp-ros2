@@ -1,6 +1,6 @@
 float64[] points
 ---
-time stamp
+builtin_interfaces/Time stamp
 float64[] gradients
 float64[] distances
 bool[] in_bounds

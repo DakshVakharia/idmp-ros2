@@ -1,0 +1,11 @@
+/**:
+  ros__parameters:
+    crop_active: true
+    crop_negative: false
+    filter_frame: "base_link"
+    output_frame: "zed2i_left_camera_optical_frame"
+    crop_min: [-0.5, -1.0, -0.5]
+    crop_max: [1.0, 1.0, 2.5]
+    leaf_size: 0.005
+    min_points_per_voxel: 1
+    x_limit: 5.0

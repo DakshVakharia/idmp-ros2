@@ -1,0 +1,11 @@
+/**:
+  ros__parameters:
+    crop_active: true
+    crop_negative: false
+    filter_frame: "base_link"
+    output_frame: "rgb_camera_link"
+    crop_min: [-1.0, 0.0, -0.2]
+    crop_max: [0.3, 2.0, 2.0]
+    leaf_size: 0.05
+    min_points_per_voxel: 10
+    x_limit: 5.0
